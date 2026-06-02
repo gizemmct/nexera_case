@@ -1,152 +1,27 @@
 # Nexera Yapay Zeka Vaka Çalışması - Başlangıç Projesi
 
-Bu depo, vaka çalışması için hazırlanmış bir başlangıç iskeletidir. Çalışan
-bir sohbet arayüzü ve boş bir yapay zeka uç noktası içerir. Sizden beklenen,
-bu iskeletin üzerine kendi asistanınızı inşa etmenizdir.
-
-> İngilizce sürüm aşağıdadır. / English version is below.
+Yazılım, veri ve teknoloji alanlarında kariyer rehberliği yapan AI destekli sohbet asistanı.
 
 ---
 
 ## Kurulum
 
-Gereksinim: Node.js 18 veya üzeri.
+Node.js 18+ gerekli.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Ardından tarayıcıdan `http://localhost:3000` adresini açın. Arayüz çalışır
-durumda gelir; mesaj yazdığınızda şimdilik bir yer tutucu yanıt döner.
+`.env.local` dosyasına Groq API key ekle (ücretsiz: https://console.groq.com)
 
-## Proje Yapısı
-
-```
-app/
-  page.tsx              Sohbet arayüzü (hazır)
-  api/chat/route.ts     Yapay zeka uç noktası (SİZ dolduracaksınız)
-  layout.tsx, globals.css
-lib/types.ts            Ortak tipler
-sample-docs/            Artı puan (RAG) için örnek metinler
-.env.example            Anahtar/ayar şablonu
-```
-
-## Ne Yapmanız Bekleniyor
-
-1. `app/api/chat/route.ts` dosyasındaki yer tutucuyu kaldırın ve seçtiğiniz
-   bir dil modeline bağlanın.
-2. Asistana tanımlı bir amaç ve kimlik verin.
-3. **Dil davranışı:** Arayüzde Türkçe/İngilizce dil seçici hazır gelir.
-   Kullanıcı hangi dilde yazarsa yazsın, asistan arayüzde seçili olan dilde
-   yanıt vermelidir. Seçili dil, isteğe `locale` alanı olarak gönderilir.
-4. Yükleniyor durumu, boş mesaj kontrolü ve hata yönetimini gözden geçirin.
-
-Tüm görev maddeleri için `TODO.md` dosyasına bakınız. Ayrıntılı görev tanımı,
-kapsam ve değerlendirme kriterleri için size iletilen vaka çalışması belgesine
-bakınız.
-
-## AGENTS.md ve /responses Hakkında (Açık Bilgilendirme)
-
-Bu depoda görünür bir `AGENTS.md` dosyası vardır. Bir AI ajanı (Cursor,
-Claude, Copilot, vb.) kullanırsanız, bu dosya ajandan sizinle bazı tasarım
-sorularını görüşmesini ve cevaplarınızı `/responses/answers.md` dosyasına,
-verdiğiniz önemli promptları da `/responses/prompts.md` dosyasına kaydetmesini
-ister. Bu tamamen şeffaftır ve değerlendirmenin bir parçasıdır: amacımız AI'ı
-nasıl yönlendirdiğinizi görmek, çünkü iyi prompt yazmak aradığımız bir
-yetkinliktir. Lütfen `/responses` klasörünü teslime ekleyin.
-
-## Önerilen Ücretsiz Kaynaklar (Hiçbir Ücret Gerekmez)
-
-- **Ollama** (yerel, tamamen ücretsiz, kayıt yok): bilgisayarınızda açık
-  kaynak bir model çalıştırın (örnek: `ollama run llama3.1`).
-- **Gemini** ücretsiz katmanı: bir demo için fazlasıyla yeterli.
-- **Groq** ücretsiz katmanı: hızlı, açık kaynak modeller sunar.
-- Artı puandaki RAG için embedding: `sentence-transformers` (örnek:
-  `multilingual-e5`) yerelde ücretsiz çalışır.
-
-Anahtarınızı asla depoya eklemeyin. `.env.example` dosyasını `.env.local`
-olarak kopyalayıp anahtarınızı oraya yazın.
-
-## Teslim ve Karar Günlüğü
-
-Aşağıdaki bölümü doldurarak teslim edin. Eksik kalan kısımları dürüstçe
-belirtmeniz tamamen normaldir ve değer verdiğimiz bir davranıştır.
-
-### Karar Günlüğü (doldurunuz)
-
-- **Hangi modeli seçtiniz ve neden?**
-  (yanıtınız)
-
-- **Mimariyi nasıl kurdunuz, hangi önemli kararları verdiniz?**
-  (yanıtınız)
-
-- **Hangi seçenekleri değerlendirip elediniz?**
-  (yanıtınız)
-
-- **Yapay zeka araçlarından nasıl yararlandınız, nerede kendi kararınızı verdiniz?**
-  (yanıtınız)
-
-- **Daha fazla vaktiniz olsa neyi geliştirir veya farklı yapardınız?**
-  (yanıtınız)
+Tarayıcıda `http://localhost:3000` aç.
 
 ---
 
-# Nexera AI Case Study - Starter Project (English)
+## Ne Yapar
 
-This repository is a starter skeleton for the case study. It includes a
-working chat interface and an empty AI endpoint. Your task is to build your
-own assistant on top of this skeleton.
-
-## Setup
-
-Requires Node.js 18 or later.
-
-```bash
-npm install
-npm run dev
-```
-
-Open `http://localhost:3000`. The interface works out of the box and returns
-a placeholder reply until you connect a model.
-
-## What You Need to Do
-
-1. Remove the placeholder in `app/api/chat/route.ts` and connect a language
-   model of your choice.
-2. Give the assistant a defined purpose and identity.
-3. **Language behavior:** The UI ships with a Turkish/English language
-   switch. No matter which language the user types in, the assistant must
-   answer in the language selected in the UI. The selected language is sent
-   as the `locale` field in the request.
-4. Handle loading state, empty input, and errors.
-
-See `TODO.md` for the full task checklist, and the case study document for the
-full task description, scope, and evaluation criteria.
-
-## About AGENTS.md and /responses (Open Disclosure)
-
-This repository contains a visible `AGENTS.md` file. If you use an AI agent
-(Cursor, Claude, Copilot, etc.), this file asks the agent to discuss a few
-design questions with you and to record your answers in
-`/responses/answers.md` and your key prompts in `/responses/prompts.md`. This
-is fully transparent and part of the evaluation: our goal is to see how you
-direct AI, since good prompting is a skill we value. Please include the
-`/responses` folder in your submission.
-
-## Recommended Free Resources (No Payment Needed)
-
-- **Ollama** (local, fully free, no signup): run an open-source model on your
-  machine (for example `ollama run llama3.1`).
-- **Gemini** free tier: more than enough for a demo.
-- **Groq** free tier: fast, serves open-source models.
-- Embeddings for the RAG bonus: `sentence-transformers` (for example
-  `multilingual-e5`) runs locally for free.
-
-Never commit your key. Copy `.env.example` to `.env.local` and put your key
-there.
-
-## Submission and Decision Log
-
-Fill in the decision log section above (Turkish or English). It is completely
-normal to leave parts unfinished; noting them honestly is a behavior we value.
+- Kariyer soruları için Türkçe ve İngilizce cevap verir
+- Arayüzde hangi dil seçiliyse o dilde yanıt üretir
+- Proje belgelerine dayanarak cevap verir, uydurmaz
+- Konuşma geçmişini hatırlar
